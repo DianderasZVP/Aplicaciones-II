@@ -1,0 +1,6 @@
+bin/
+obj/
+api.log
+*.db
+*.db-shm
+*.db-wal

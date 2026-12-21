@@ -7,9 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-// Conexión con SQL Server
+// Conexión con SQLite
 builder.Services.AddDbContext<DataContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ConexionBD")));
+    options.UseSqlite(builder.Configuration.GetConnectionString("ConexionBD")));
 
 // Inyección de dependencias
 builder.Services.AddScoped<IVehiculoRepository, VehiculoRepository>();
@@ -20,11 +20,8 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseAuthorization();
 app.MapControllers();
